@@ -36,7 +36,7 @@ export function calculateWeeklyStreak(habit: Habit, today: Date) {
 
 export function getLongestStreak(habit: Habit): number {
   if (habit.type === "daily") {
-    // brute force longest daily streak
+   
     const dates = habit.completions.map(d => startOfDay(new Date(d))).sort((a, b) => a.getTime() - b.getTime());
     let longest = 0, current = 0;
 
@@ -52,7 +52,7 @@ export function getLongestStreak(habit: Habit): number {
   }
 
   if (habit.type === "weekly") {
-    // brute force longest weekly streak
+  
     const weeks: string[] = [];
     habit.completions.forEach(d => {
       const week = startOfWeek(new Date(d), { weekStartsOn: 1 }).toISOString();
